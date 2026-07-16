@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+<style>
+  body { font-family: 'Arial', sans-serif; background: #fafafa; }
+  .controls { text-align: center; margin: 20px; }
+  button { padding: 10px 20px; margin: 5px; cursor: pointer; color: white; border: none; border-radius: 4px; font-weight: bold; }
+  
+  #certificate { width: 750px; margin: 20px auto; border: 1px solid #333; padding: 40px; background: white; position: relative; }
+  .gov-header { text-align: center; font-weight: bold; font-size: 18px; }
+  .gov-logo { margin: 10px 0; }
+  .gov-logo img { width: 80px; height: auto; }
+  
+  input { border: none; border-bottom: 1px dashed #333; outline: none; font-size: 16px; padding: 2px; text-align: center; }
+  .school-input { width: 300px; font-weight: bold; }
+  
+  .cert-type { display: block; margin: 15px auto; padding: 8px; font-size: 18px; font-weight: bold; border: 1px solid #333; width: 250px; }
+  .header-info { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; }
+  .body-text { line-height: 2.5; font-size: 17px; }
+  .footer-section { display: flex; justify-content: space-between; margin-top: 50px; }
+  .sign-box { border: 1px solid #ccc; padding: 15px; text-align: center; color: #800000; font-weight: bold; width: 280px; }
+  
+  /* ರಚನೆ ಪಠ್ಯದ ಸ್ಟೈಲ್ */
+  .footer-credit { text-align: center; margin-top: 20px; font-weight: bold; color: #555; }
+
+  @media print { 
+    .controls { display: none; } 
+    #certificate { border: none; }
+    .footer-credit { display: none; } /* ಪ್ರಿಂಟ್‌ನಲ್ಲಿ ಕಾಣಿಸುವುದಿಲ್ಲ */
+  }
+</style>
+</head>
+<body>
+
+<div class="controls" id="form-controls">
+  <button onclick="window.print()" style="background: #28a745;">ಪ್ರಿಂಟ್ / Print</button>
+  <button onclick="downloadPDF()" style="background: #007bff;">PDF Download</button>
+  <button onclick="document.getElementById('form-controls').style.display='none'" style="background: #ffc107; color: black;">Hide Form</button>
+  <button onclick="location.reload()" style="background: #dc3545;">Reset</button>
+</div>
+
+<div id="certificate">
+  <div class="gov-header">
+    ಕರ್ನಾಟಕ ಸರ್ಕಾರ
+    <div class="gov-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Seal_of_Karnataka.png" alt="Karnataka Logo">
+    </div>
+    <input type="text" class="school-input" value="ಸರ್ಕಾರಿ ಕಿರಿಯ/ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ">
+  </div>
+  
+  <div class="header-info">
+    <div>ಸಂಖ್ಯೆ: <input type="text" style="width:100px;"> </div>
+    <div>ದಿನಾಂಕ: <input type="date" value="2026-07-16"></div>
+  </div>
+
+  <select class="cert-type">
+    <option>ಜನ್ಮ / ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ</option>
+    <option>ಜನ್ಮ ಪ್ರಮಾಣ ಪತ್ರ</option>
+    <option>ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ</option>
+  </select>
+
+  <div class="body-text">
+    ಕುಮಾರ / ಕುಮಾರಿ / ಶ್ರೀ <input type="text" style="width:300px;"> ಇವರು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ ಕಲಿಯುತ್ತಿದ್ದು / ಕಲಿತಿದ್ದು, 
+    ಪ್ರವೇಶ ಸಂಖ್ಯೆ: <input type="text" style="width:80px;">, ಧರ್ಮ: <input type="text" style="width:100px;">, 
+    ಜಾತಿ: <input type="text" style="width:100px;">, ಜನ್ಮ ದಿನಾಂಕ: <input type="date"> ಪದಗಳಲ್ಲಿ 
+    (<input type="text" style="width:350px;">), 
+    ಜನ್ಮಸ್ಥಳ: <input type="text" style="width:150px;">, ತಾಲೂಕು: <input type="text" style="width:150px;">, 
+    ಜಿಲ್ಲೆ: <input type="text" style="width:150px;"> ಇರುತ್ತದೆ ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗಿದೆ.
+  </div>
+
+  <div class="footer-section">
+    <div>ಸ್ಥಳ: <input type="text" style="width:150px;"><br>ದಿನಾಂಕ: <input type="date" value="2026-07-16"></div>
+    <div class="sign-box">
+      ಸಹಿ/--<br>
+      <input type="text" style="width:250px;" value="ಸರ್ಕಾರಿ ಕಿರಿಯ/ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ"><br>
+      <input type="text" style="width:250px;" placeholder="ಶಾಲೆ ಹೆಸರು ಟೈಪ್‌ ಮಾಡಿ">
+    </div>
+  </div>
+</div>
+
+<div class="footer-credit">ರಚನೆ: ಮನೋಹರ್ ಆರ್ ಕೆ.ಜಿ.ಎಫ್ :  ಗಮನಿಸಿ .....ಡಾಟ್ ಇರುವ ಕಡೆ ಟೈಪ್ ಮಾಡಲು ಅವಕಾಶವಿದೆ ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ ಮತ್ತು ಜನ್ಮ ಪ್ರಮಾಣ ಪತ್ರ ಆಯ್ಕೆ ಮಾಡಿಕೊಳ್ಳುವ ಅವಕಾಶವಿದೆ</div>
+
+<script>
+  function downloadPDF() {
+    html2pdf().from(document.getElementById('certificate')).save('Certificate.pdf');
+  }
+</script>
+
+</body>
+</html>
